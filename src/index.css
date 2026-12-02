@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --shine-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root,
+html.dark {
+  --bg-page: #090908;
+  --bg-elevated: #11100e;
+  --bg-card: rgba(24, 22, 19, 0.78);
+  --bg-card-solid: #151411;
+  --bg-card-hover: rgba(245, 158, 11, 0.06);
+  --bg-input: rgba(255, 252, 245, 0.04);
+  --bg-nav: rgba(9, 9, 8, 0.82);
+
+  --t-primary: #fafaf9;
+  --t-secondary: #b8b2a6;
+  --t-muted: #7e786d;
+
+  --b-card: rgba(250, 245, 235, 0.1);
+  --b-subtle: rgba(250, 245, 235, 0.065);
+
+  /* Carbon & Amber Gold Dual Accent System */
+  --accent: #f59e0b;
+  --accent-strong: #d97706;
+  --accent-bright: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.34);
+
+  --teal: #e7e5e4;
+  --teal-soft: rgba(231, 229, 228, 0.09);
+  --teal-border: rgba(231, 229, 228, 0.24);
+
+  --grid-line: rgba(250, 240, 220, 0.04);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-page: #f7f5f0;
+  --bg-elevated: #eeeae1;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #ffffff;
+  --bg-card-hover: rgba(180, 83, 9, 0.04);
+  --bg-input: #ffffff;
+  --bg-nav: rgba(247, 245, 240, 0.88);
+
+  --t-primary: #181613;
+  --t-secondary: #57534e;
+  --t-muted: #78716c;
+
+  --b-card: rgba(24, 22, 19, 0.11);
+  --b-subtle: rgba(24, 22, 19, 0.065);
+
+  --accent: #b45309;
+  --accent-strong: #92400e;
+  --accent-bright: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.28);
+
+  --teal: #292524;
+  --teal-soft: rgba(41, 37, 36, 0.07);
+  --teal-border: rgba(41, 37, 36, 0.2);
+
+  --grid-line: rgba(24, 22, 19, 0.045);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--t-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--t-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #090908;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 140, 80, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.surface-page {
+  background-color: var(--bg-page);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+}
+
+.bento-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--b-card);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 20px 44px -20px rgba(245, 158, 11, 0.22);
+}
+
+.bento-solid {
+  background-color: var(--bg-card-solid);
+  border: 1px solid var(--b-card);
+}
+
+.text-primary {
+  color: var(--t-primary);
+}
+.text-secondary {
+  color: var(--t-secondary);
+}
+.text-muted {
+  color: var(--t-muted);
+}
+.border-subtle {
+  border-color: var(--b-subtle);
+}
+.border-card {
+  border-color: var(--b-card);
+}
+
+/* Champagne Gold to Platinum metallic heading */
+html.dark .heading-metallic {
+  background: linear-gradient(125deg, #ffffff 0%, #f5f5f4 45%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .heading-metallic {
+  background: linear-gradient(125deg, #181613 0%, #44403c 55%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--accent-bright) 0%, #fde68a 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .gradient-text {
+  background: linear-gradient(110deg, #92400e 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rotating Amber-Gold Shine Border */
+@keyframes shine-spin {
+  to {
+    --shine-angle: 360deg;
+  }
+}
+
+.shine-border {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--shine-angle),
+    transparent 18%,
+    var(--accent) 48%,
+    #fde68a 54%,
+    transparent 82%
+  );
+  animation: shine-spin 5.5s linear infinite;
+}
+
+/* Cursor-tracking warm gold spotlight */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(245, 158, 11, 0.14),
+    rgba(253, 230, 138, 0.04) 44%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes beam-drift {
+  0%, 100% {
+    transform: translateY(-6%) translateX(-4%) rotate(-12deg);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translateY(6%) translateX(4%) rotate(-12deg);
+    opacity: 0.28;
+  }
+}
+
+.hero-beam {
+  animation: beam-drift 12s ease-in-out infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

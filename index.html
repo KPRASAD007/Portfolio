@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090908" />
+    <meta name="author" content="Krishnaprasad T" />
+    <meta
+      name="description"
+      content="Krishnaprasad T — Cybersecurity Analyst, SOC Analyst, Security Researcher & VAPT Specialist. SIEM engineering, VAPT platforms, and vulnerability research."
+    />
+
+    <!-- Open Graph / LinkedIn / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Krishnaprasad T — Cybersecurity Analyst · SOC · VAPT"
+    />
+    <meta
+      property="og:description"
+      content="Securing enterprise infrastructure through proactive threat detection, vulnerability assessment, and security research."
+    />
+    <meta property="og:site_name" content="Krishnaprasad T" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Krishnaprasad T — Cybersecurity Analyst · SOC · VAPT"
+    />
+    <meta
+      name="twitter:description"
+      content="SOC Operations, SIEM Engineering, VAPT & Vulnerability Research Portfolio."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Krishnaprasad T · Cybersecurity &amp; SOC Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kp-portfolio-theme');
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (saved === 'light' || (!saved && prefersLight)) {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
